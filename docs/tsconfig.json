@@ -16,8 +16,7 @@
         "incremental": true,
         "plugins": [{ "name": "next" }],
         "paths": {
-            "@/*": ["./*"],
-            "fumadocs-mdx:collections/*": [".source/*"]
+            "@/*": ["./*"]
         }
     },
     "include": [
