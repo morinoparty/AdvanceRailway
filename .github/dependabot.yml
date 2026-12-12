@@ -13,3 +13,13 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/docs"
+    schedule:
+      interval: "weekly"
+    # docs の依存は数が多いため、minor / patch は 1 つの PR にまとめる。major は個別の PR のまま。
+    groups:
+      docs-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
