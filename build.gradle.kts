@@ -79,9 +79,8 @@ dependencies {
     testImplementation(libs.mockbukkit)
     testImplementation(libs.mockk)
     // paper-api は main では compileOnly のため、テスト実行時に別途載せる。
-    // MockBukkit 4.110.0 が実装するレジストリ ABI に合わせ、テストでは 1.21.11 の paper-api を使う
-    // （main の 26.x は compileOnly なのでテスト実行クラスパスには載らず、競合しない）。
-    testImplementation(libs.paper.api.test)
+    // MockBukkit（mockbukkit-v26.3）が実装するレジストリ ABI と同じ 26.3 の paper-api を使う。
+    testImplementation(libs.paper.api)
     // ハンドラーが返す DTO / throw する HttpError をテストから参照するため
     // （main では compileOnly のためテストクラスパスには別途載せる）。
     testImplementation(libs.mineauth.api)
@@ -148,14 +147,13 @@ tasks {
         // META-INF/services 経由のドライバ登録を持ち、relocate すると解決できなくなる（Kerria も同様の方針）。
     }
     runServer {
-        // 実ターゲットは Paper 26.x（Minecraft 1.21.11）。従来の 1.21.8 は squaremap(api 26.2) が
-        // 読み込めず陳腐化していたため更新する。
-        minecraftVersion("26.2")
+        // 実ターゲットは Paper 26.x。paper-api（libs.versions.toml の paperVersion）と揃える。
+        minecraftVersion("26.3")
         // 他の worktree のテストサーバと同時起動してもポート衝突しないよう既定の 25565 からずらす。
         args("--port", "25599")
         // hard depend の ProtocolLib / squaremap をテストサーバへ自動導入して onEnable を通す。
         downloadPlugins {
-            hangar("squaremap", "1.3.14")
+            hangar("squaremap", "1.4.4")
             // 26.x 対応は ProtocolLib の dev-build のみ（安定版 5.4.0 は 1.21.8 まで）。
             github("dmulloy2", "ProtocolLib", "dev-build", "ProtocolLib.jar")
         }
