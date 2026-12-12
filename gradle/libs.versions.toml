@@ -17,7 +17,7 @@ exposedVersion = "1.6.1"
 sqliteVersion = "3.54.1.0"
 # UUIDv7（time-ordered epoch）の採番。JDK / Kotlin stdlib は v4 しか生成できない。
 uuidCreatorVersion = "6.1.1"
-mineauthVersion = "0.7.1"
+mineauthVersion = "1.0.3"
 # MockBukkit は paperVersion と同じ Minecraft バージョン向けのアーティファクト（mockbukkit-v26.3）を使う。
 mockbukkitVersion = "4.134.1"
 mockkVersion = "1.14.13"
