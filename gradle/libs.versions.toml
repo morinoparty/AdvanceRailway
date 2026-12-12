@@ -17,9 +17,9 @@ exposedVersion = "1.6.1"
 sqliteVersion = "3.54.1.0"
 # UUIDv7（time-ordered epoch）の採番。JDK / Kotlin stdlib は v4 しか生成できない。
 uuidCreatorVersion = "6.1.1"
-mineauthVersion = "0.6.0"
+mineauthVersion = "0.7.1"
 mockbukkitVersion = "4.116.3"
-mockkVersion = "1.14.12"
+mockkVersion = "1.14.13"
 # MockBukkit がターゲットとする paper-api（テスト実行時のみ使用）。
 # main の paperVersion（26.x）とは意図的に別管理にしている。MockBukkit を 26.x の paper-api で
 # 動かすと ServerMock の初期化に失敗するため、MockBukkit 側が対応するまでここは上げられない。
@@ -60,7 +60,7 @@ shadow = { id = "com.gradleup.shadow", version = "9.6.1" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version = "2.4.21" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version = "2.4.21" }
 detekt = { id = "dev.detekt", version = "2.0.0-alpha.6" }
-spotless = { id = "com.diffplug.spotless", version = "8.11.0" }
+spotless = { id = "com.diffplug.spotless", version = "8.12.0" }
 
 [bundles]
 commands-cloud = ["cloud-core", "cloud-paper", "cloud-annotations", "cloud-kotlin-coroutines-annotations"]
