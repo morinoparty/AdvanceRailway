@@ -36,6 +36,9 @@ function MermaidContent({ chart }: { chart: string }) {
         fontFamily: 'inherit',
         themeCSS: 'margin: 1.5rem auto 0;',
         theme: resolvedTheme === 'dark' ? 'dark' : 'default',
+        // mermaid 12 switched the default layout to ELK and the default look; keep the previous rendering.
+        layout: 'dagre',
+        look: 'classic',
     });
 
     const { svg, bindFunctions } = use(
