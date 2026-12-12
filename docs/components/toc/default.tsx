@@ -1,6 +1,6 @@
 "use client";
 import * as Primitive from "fumadocs-core/toc";
-import { useI18n } from "fumadocs-ui/contexts/i18n";
+import { useTranslations } from "@fuma-translate/react";
 import { type ComponentProps, useRef } from "react";
 import { cn } from "../../lib/cn";
 import { mergeRefs } from "../../lib/merge-refs";
@@ -9,12 +9,12 @@ import { TocThumb, useTOCItems } from "./index";
 export function TOCItems({ ref, className, ...props }: ComponentProps<"div">) {
     const containerRef = useRef<HTMLDivElement>(null);
     const items = useTOCItems();
-    const { text } = useI18n();
+    const t = useTranslations();
 
     if (items.length === 0)
         return (
             <div className="rounded-lg border bg-fd-card p-3 text-xs text-fd-muted-foreground">
-                {text.tocNoHeadings}
+                {t("No Headings")}
             </div>
         );
 
