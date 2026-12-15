@@ -1,13 +1,13 @@
 import { llms, loader } from "fumadocs-core/source";
 import { defineDocs } from "fumadocs-mdx/macro";
-import { Hammer, Rocket } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { createElement } from "react";
 
 import { docsRoute } from "./shared";
 
 // meta.json / frontmatter の icon で使う Lucide アイコン
 // source はブラウザでも読み込まれるため、全アイコンを含む lucideIconsPlugin は使わず、使うものだけをここに追加する
-const icons = { Hammer, Rocket };
+const icons: Record<string, LucideIcon> = {};
 
 export const docs = defineDocs({
     dir: "content/docs",
@@ -24,7 +24,7 @@ export const source = loader({
     source: docs.toFumadocsSource(),
     baseUrl: docsRoute,
     icon(icon) {
-        if (icon && icon in icons) return createElement(icons[icon as keyof typeof icons]);
+        if (icon && icon in icons) return createElement(icons[icon]);
     },
 });
 
