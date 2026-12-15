@@ -13,12 +13,24 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+  # docs/ (pnpm)。vite / vite-plus は docs/pnpm-workspace.yaml の catalog で管理している
+  # 更新時は同じファイルの minimumReleaseAgeExclude の版番号も合わせて更新すること
   - package-ecosystem: "npm"
     directory: "/docs"
     schedule:
       interval: "weekly"
-    # docs の依存は数が多いため、minor / patch は 1 つの PR にまとめる。major は個別の PR のまま。
+    # 一緒に上げる必要があるものはまとめる。それ以外の minor / patch も 1 つの PR にまとめ、major は個別の PR のまま。
     groups:
+      tanstack:
+        patterns:
+          - "@tanstack/*"
+      fumadocs:
+        patterns:
+          - "fumadocs-*"
+      vite-plus:
+        patterns:
+          - "vite"
+          - "vite-plus"
       docs-minor-and-patch:
         update-types:
           - "minor"

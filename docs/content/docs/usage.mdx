@@ -26,11 +26,11 @@ ar station add <slug> <name>
 例えば `ar station add mr01 もりもと` とすると、現在地に「もりもと」駅が作られます。
 これを路線の両端で行い、駅を 2 つ用意してください。
 
-座標指定や名前・色の変更など、詳しくは [駅コマンド](/docs/commands/station) を参照してください。
+座標指定や名前・色の変更など、詳しくは [駅コマンド](/commands/station) を参照してください。
 
 ## 2. 路線を作る
 
-路線の登録方法はいくつかありますが（[路線コマンド](/docs/commands/railway) 参照）、
+路線の登録方法はいくつかありますが（[路線コマンド](/commands/railway) 参照）、
 最も簡単なのは `ar inspect` を使う方法です。座標や分岐フラグを手で調べる必要はありません。
 
 1. `ar inspect` を実行し、路線の始点付近のレールをクリックします。
@@ -57,7 +57,7 @@ graph LR
 レールの直下に置くと `ar inspect` の探索はそこで終了します。
 
 <figure className="my-4 mx-auto w-1/2">
-  <img src="/pass.png" alt="停止ブロックの例" title="停止ブロックの例" width="400" className="rounded" />
+  <img src={`${import.meta.env.BASE_URL}pass.png`} alt="停止ブロックの例" title="停止ブロックの例" width="400" className="rounded" />
   <figcaption className="text-center text-sm">駅Bの様子</figcaption>
 </figure>
 
@@ -65,7 +65,7 @@ graph LR
 「駅 A 〜 駅 B」の路線が作られます。同様に駅 B 側から探索すれば「駅 B 〜 駅 C」も登録できます。
 
 停止ブロックの種類は設定で変更できます。詳しくは
-[`ar inspect` — 線路の解析](/docs/commands/general#ar-inspect--線路の解析) を参照してください。
+[`ar inspect` — 線路の解析](/commands/general#ar-inspect--線路の解析) を参照してください。
 
 ## 3. 路線をグループにまとめる
 
@@ -92,7 +92,7 @@ ar group set numbering-prefix mr MR
 ar group station set mr mr01 mr02
 ```
 
-詳しくは [グループコマンド](/docs/commands/group) を参照してください。
+詳しくは [グループコマンド](/commands/group) を参照してください。
 
 ## 4. 経路検索
 
@@ -114,5 +114,5 @@ ar railway route <from> <to>
 ## データはどこに保存されるか
 
 駅・路線・グループはプラグインのデータフォルダ内の SQLite データベース（`advancerailway.db`）に保存されます。
-外部ツールから取得・編集したい場合は [MineAuth HTTP API](/docs/mineauth-api) を使ってください。
-旧バージョンの JSON データからの移行については [データの保存先と経路検証](/docs/migration) を参照してください。
+外部ツールから取得・編集したい場合は [MineAuth HTTP API](/mineauth-api) を使ってください。
+旧バージョンの JSON データからの移行については [データの保存先と経路検証](/migration) を参照してください。

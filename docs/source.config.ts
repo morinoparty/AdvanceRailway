@@ -1,19 +1,12 @@
-import {
-	remarkDirectiveAdmonition,
-	remarkMdxMermaid,
-} from "fumadocs-core/mdx-plugins";
+import { remarkDirectiveAdmonition, remarkMdxMermaid } from "fumadocs-core/mdx-plugins";
 import { defineConfig } from "fumadocs-mdx/config";
 import remarkDirective from "remark-directive";
 
-// fumadocs-mdx 16 以降、コレクションは lib/source.ts で Macro API（fumadocs-mdx/macro）により定義する。
-// このファイルにはグローバルな MDX オプションだけを置く。
-
+// コレクションは src/lib/source.ts で fumadocs-mdx/macro を使って定義する
+// ここではすべての MDX に共通する設定だけを置く
 export default defineConfig({
-	mdxOptions: {
-		remarkPlugins: [
-			remarkMdxMermaid,
-			remarkDirective,
-			remarkDirectiveAdmonition,
-		],
-	},
+    mdxOptions: {
+        // ```mermaid のコードブロックと :::note などのディレクティブを使えるようにする
+        remarkPlugins: [remarkMdxMermaid, remarkDirective, remarkDirectiveAdmonition],
+    },
 });
