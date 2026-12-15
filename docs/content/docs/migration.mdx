@@ -14,7 +14,7 @@ plugins/AdvanceRailway/advancerailway.db
 ```
 
 以前は `data/{stations,railways,groups}/<id>.json` というファイル群でしたが、現在この形式は使いません。
-外部ツールからの取得・編集は [MineAuth HTTP API](/docs/mineauth-api) が担います
+外部ツールからの取得・編集は [MineAuth HTTP API](/mineauth-api) が担います
 （旧 `ar file export` / `ar file import` コマンドは廃止されました）。
 
 設定ファイル `config.json` は従来どおりファイルのままです。
@@ -43,13 +43,13 @@ ar group set numbering-prefix <グループ> JY
 ar group station set <グループ> <駅1> <駅2> <駅3> …
 ```
 
-詳しくは [グループコマンド — 駅ナンバリング](/docs/commands/group#駅ナンバリング) を参照してください。
+詳しくは [グループコマンド — 駅ナンバリング](/commands/group#駅ナンバリング) を参照してください。
 :::
 
 ### V1 路線の直し方
 
 取り込まれなかった路線は、現地で
-[`ar inspect`](/docs/commands/general#ar-inspect--線路の解析) を実行し、`[作成]` から
+[`ar inspect`](/commands/general#ar-inspect--線路の解析) を実行し、`[作成]` から
 `flags` 付きの `ar railway add` で作り直してください。
 
 ## ar railway check — 経路の検証

@@ -115,7 +115,7 @@ jobs:
           path: ./gradle-artifacts
           retention-days: 1
 
-  # Docs ビルドジョブ（gradle と並列実行、Fumadocs 静的エクスポート）
+  # Docs ビルドジョブ（gradle と並列実行、Fumadocs + TanStack Start の静的サイト）
   build-docs:
     needs: setup
     runs-on: ubuntu-latest
@@ -124,39 +124,20 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      # Vite+ (vp)、Node (docs/.node-version)、pnpm (docs/package.json の packageManager) をまとめて入れ、
+      # lockfile を固定したまま docs の依存を install する。vp のバージョンは docs/pnpm-workspace.yaml の catalog から決まる
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
-          node-version: '22'
+          working-directory: docs
+          node-version-file: .node-version # working-directory からの相対パス
+          cache: true # pnpm store を lockfile ごとにキャッシュ
+          run-install: |
+            args: ["--frozen-lockfile"]
 
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        name: Install pnpm
-        with:
-          version: 10
-          run_install: false
-
-      # pnpm キャッシュの設定
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
-
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        name: Setup pnpm cache
-        with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
-      - name: Install docs dependencies
-        working-directory: docs
-        run: pnpm install
-
-      - name: Build Fumadocs
+      - name: Build docs (Fumadocs + TanStack Start)
         working-directory: docs
         env:
-          # プレビュー配信パス（S3 のサブパス）に合わせて basePath を設定する。
+          # プレビュー配信パス（S3 のサブパス）に合わせて Vite の base を設定する。
           BASE_PATH: /${{ env.PROJECT_PATH }}/${{ env.COMMIT_SHORT_SHA }}/docs
         run: pnpm run build
 
@@ -224,7 +205,7 @@ jobs:
             --transfers=32 --checkers=32 --stats=5s --stats-one-line -v
 
           # 公開ドメインはディレクトリの URL から index.html を自動で解決しない。
-          # docs のリンクは末尾スラッシュ (trailingSlash: true) なので、各 index.html を
+          # docs のリンクは末尾スラッシュ (<PREFIX>/docs/commands/general/) なので、各 index.html を
           # 末尾スラッシュのキーとしても置き、リンク先や直接開いた URL が 404 にならないようにする
           find ./upload/docs -name index.html -print0 \
             | xargs -0 -P 16 -I {} sh -c '

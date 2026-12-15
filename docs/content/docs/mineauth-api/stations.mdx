@@ -32,13 +32,13 @@ description: 駅の取得・作成・更新・削除、接続路線、近傍検�
 - `numberings` は**駅が属するグループごと**の駅ナンバリングです。ナンバリングは駅ではなく
   グループ（路線）が持つ接頭辞・開始番号と、グループ内の並び順から決まります。
   乗換駅は複数の要素を持ち、接頭辞を持たないグループでは `numbering` が `null` になります。
-  並び順の設定は [グループ API](/docs/mineauth-api/groups#駅の並びナンバリング順) を参照してください。
+  並び順の設定は [グループ API](/mineauth-api/groups#駅の並びナンバリング順) を参照してください。
 - `overrideSize` は `null` になり得ます。
 - `color` は `#RRGGBB` 形式です。
 
 ## 一覧・単体取得
 
-- `GET /stations` — 全駅を一覧取得します（[ページング](/docs/mineauth-api#ページング)対応）。
+- `GET /stations` — 全駅を一覧取得します（[ページング](/mineauth-api#ページング)対応）。
 - `GET /stations/{id}` — 駅を 1 件取得します。存在しなければ `404`。
 
 ## 作成
@@ -62,7 +62,7 @@ description: 駅の取得・作成・更新・削除、接続路線、近傍検�
 ## 更新
 
 `PATCH /stations/{id}` は指定したフィールドだけを変更します
-（[部分更新の規約](/docs/mineauth-api#部分更新patchの規約) 参照）。
+（[部分更新の規約](/mineauth-api#部分更新patchの規約) 参照）。
 
 ```json
 { "name": "中央", "point": { "x": 1.0, "y": 64.0, "z": 2.0 } }
@@ -80,7 +80,7 @@ description: 駅の取得・作成・更新・削除、接続路線、近傍検�
 ## 接続する路線
 
 - `GET /stations/{id}/railways` — その駅に接続する路線（`fromStation` / `toStation` が一致）を、
-  [`/railways`](/docs/mineauth-api/railways) と同じ形式（`{ "railways": [ ... ] }`）で返します。駅が存在しなければ `404`。
+  [`/railways`](/mineauth-api/railways) と同じ形式（`{ "railways": [ ... ] }`）で返します。駅が存在しなければ `404`。
 
 ## 近傍の駅（Nearest station）
 
