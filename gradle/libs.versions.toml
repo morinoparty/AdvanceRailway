@@ -1,5 +1,5 @@
 [versions]
-paperVersion = "26.3.build.273-stable"
+paperVersion = "26.3.build.277-stable"
 squaremapVersion = "1.4.4"
 mccoroutineVersion = "2.23.0"
 # Incendo Cloud コマンドフレームワーク（MoripaFishing 等 morinoparty 系プラグインと揃える）。
