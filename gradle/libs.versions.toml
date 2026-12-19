@@ -11,7 +11,7 @@ coroutineVersion = "1.11.0"
 serializationVersion = "1.13.0"
 protocolLibVersion = "5.4.0"
 junitVersion = "6.1.3"
-arrow-ktVersion = "2.3.0.1"
+arrow-ktVersion = "2.4.0"
 # データベース層。Kerria / MoripaFishing / MineAuth と同じ Exposed 1.3.x 系に揃える。
 exposedVersion = "1.6.1"
 sqliteVersion = "3.55.0.0"
