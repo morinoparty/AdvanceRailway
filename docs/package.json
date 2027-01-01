@@ -12,11 +12,11 @@
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
-        "@tanstack/react-router": "1.172.0",
-        "@tanstack/react-start": "1.170.2",
-        "fumadocs-core": "17.0.4",
-        "fumadocs-mdx": "16.1.6",
-        "fumadocs-ui": "17.0.4",
+        "@tanstack/react-router": "1.172.1",
+        "@tanstack/react-start": "1.170.3",
+        "fumadocs-core": "17.0.7",
+        "fumadocs-mdx": "16.1.7",
+        "fumadocs-ui": "17.0.7",
         "lucide-react": "^1.96.0",
         "mermaid": "^13.0.0",
         "react": "^19.3.1",
